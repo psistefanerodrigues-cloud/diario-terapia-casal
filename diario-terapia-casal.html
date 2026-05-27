@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diário de Bordo · Terapia de Casal · Stefane Rodrigues</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f7f2eb;
+    --warm-white: #fdfaf6;
+    --terracotta: #9b4a2e;
+    --terracotta-light: #c4714f;
+    --terracotta-pale: #f0ddd6;
+    --brown: #5c3d2e;
+    --brown-light: #8a6553;
+    --gold: #b8934a;
+    --sage: #6b7c5e;
+    --sage-light: #e8f0e4;
+    --blue: #4a6b7c;
+    --blue-light: #e4edf0;
+    --text: #2e1f17;
+    --text-light: #6b5244;
+    --border: rgba(155,74,46,0.15);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* SCREENS */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* HEADER */
+  .site-header {
+    text-align: center;
+    padding: 48px 0 36px;
+  }
+
+  .header-ornament {
+    display: flex; align-items: center; justify-content: center;
+    gap: 14px; margin-bottom: 20px; opacity: 0.35;
+  }
+
+  .ornament-line { height: 1px; width: 50px; background: var(--terracotta); }
+  .ornament-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--terracotta); }
+
+  .header-tag {
+    font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--terracotta); font-weight: 500; margin-bottom: 14px;
+  }
+
+  .site-header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 6vw, 46px); font-weight: 300;
+    line-height: 1.15; color: var(--brown); letter-spacing: -0.02em;
+  }
+
+  .site-header h1 em { font-style: italic; color: var(--terracotta); }
+
+  .header-sub {
+    margin-top: 14px; font-size: 13.5px; color: var(--text-light);
+    line-height: 1.7; max-width: 420px; margin-left: auto; margin-right: auto;
+    text-align: left;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 28px 28px;
+    margin-bottom: 16px;
+  }
+
+  .card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 400; color: var(--brown);
+    margin-bottom: 6px;
+  }
+
+  .card-subtitle {
+    font-size: 12px; color: var(--text-light); margin-bottom: 22px;
+    line-height: 1.5;
+  }
+
+  /* FORM */
+  .form-group { margin-bottom: 16px; }
+
+  .form-label {
+    display: block; font-size: 11px; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--terracotta);
+    font-weight: 500; margin-bottom: 8px;
+  }
+
+  .form-input, .form-textarea, .form-select {
+    width: 100%; padding: 13px 16px;
+    border: 1.5px solid rgba(155,74,46,0.2);
+    border-radius: 10px; font-family: 'DM Sans', sans-serif;
+    font-size: 14px; color: var(--text); background: var(--cream);
+    outline: none; transition: border-color 0.2s;
+  }
+
+  .form-input:focus, .form-textarea:focus, .form-select:focus {
+    border-color: var(--terracotta);
+  }
+
+  .form-input::placeholder, .form-textarea::placeholder { color: var(--brown-light); opacity: 0.5; }
+
+  .form-textarea { resize: vertical; min-height: 90px; line-height: 1.6; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  @media (max-width: 480px) { .form-row { grid-template-columns: 1fr; } }
+
+  /* BUTTONS */
+  .btn-primary {
+    width: 100%; padding: 15px 28px;
+    background: var(--terracotta); color: white; border: none;
+    border-radius: 12px; font-family: 'DM Sans', sans-serif;
+    font-size: 14.5px; font-weight: 500; cursor: pointer;
+    transition: all 0.2s ease; letter-spacing: 0.02em;
+  }
+
+  .btn-primary:hover { background: var(--brown); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(155,74,46,0.25); }
+
+  .btn-secondary {
+    padding: 11px 22px; background: transparent;
+    color: var(--text-light); border: 1.5px solid var(--border);
+    border-radius: 10px; font-family: 'DM Sans', sans-serif;
+    font-size: 13px; cursor: pointer; transition: all 0.2s;
+  }
+
+  .btn-secondary:hover { border-color: var(--terracotta); color: var(--terracotta); }
+
+  .btn-sm {
+    padding: 8px 16px; font-size: 12px; border-radius: 8px;
+    font-family: 'DM Sans', sans-serif; cursor: pointer;
+    transition: all 0.18s; font-weight: 500; border: none;
+  }
+
+  .btn-sm-primary { background: var(--terracotta); color: white; }
+  .btn-sm-primary:hover { background: var(--brown); }
+
+  .btn-sm-ghost {
+    background: transparent; color: var(--text-light);
+    border: 1px solid var(--border);
+  }
+
+  .btn-sm-ghost:hover { border-color: var(--terracotta); color: var(--terracotta); }
+
+  .btn-sm-danger { background: transparent; color: #c0392b; border: 1px solid rgba(192,57,43,0.2); }
+  .btn-sm-danger:hover { background: rgba(192,57,43,0.06); }
+
+  /* NAV TABS */
+  .nav-tabs {
+    display: flex; gap: 4px; background: rgba(155,74,46,0.06);
+    border-radius: 12px; padding: 4px; margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+
+  .nav-tab {
+    flex: 1; min-width: 80px; padding: 9px 12px; border: none; background: transparent;
+    border-radius: 9px; font-family: 'DM Sans', sans-serif; font-size: 12px;
+    color: var(--text-light); cursor: pointer; transition: all 0.2s;
+    font-weight: 400; text-align: center;
+  }
+
+  .nav-tab.active {
+    background: var(--warm-white); color: var(--terracotta);
+    font-weight: 500; box-shadow: 0 2px 8px rgba(155,74,46,0.1);
+  }
+
+  /* COUPLE HEADER */
+  .couple-banner {
+    background: linear-gradient(135deg, var(--brown), #3d2518);
+    border-radius: 18px; padding: 28px 28px; margin-bottom: 20px;
+    color: white; display: flex; justify-content: space-between;
+    align-items: flex-start; gap: 16px;
+  }
+
+  .couple-names {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px; font-weight: 300; line-height: 1.2; margin-bottom: 6px;
+  }
+
+  .couple-names em { font-style: italic; color: var(--gold); }
+
+  .couple-meta { font-size: 12px; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+  .couple-since {
+    font-size: 11px; letter-spacing: 0.1em; color: var(--gold);
+    text-transform: uppercase; margin-bottom: 4px;
+  }
+
+  .btn-change-couple {
+    background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.6);
+    border: 1px solid rgba(255,255,255,0.15); border-radius: 8px;
+    padding: 7px 12px; font-size: 11px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; transition: all 0.2s; white-space: nowrap;
+  }
+
+  .btn-change-couple:hover { background: rgba(255,255,255,0.18); }
+
+  /* DIAGNÓSTICO */
+  .area-card {
+    background: var(--warm-white); border: 1px solid var(--border);
+    border-radius: 14px; padding: 20px 22px; margin-bottom: 12px;
+  }
+
+  .area-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 14px;
+  }
+
+  .area-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; font-weight: 400; color: var(--brown);
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .area-icon { font-size: 18px; }
+
+  .area-score-badge {
+    font-size: 11px; font-weight: 500; padding: 4px 12px;
+    border-radius: 99px; letter-spacing: 0.05em;
+  }
+
+  .score-1 { background: rgba(192,57,43,0.1); color: #c0392b; }
+  .score-2 { background: rgba(230,126,34,0.1); color: #c87f20; }
+  .score-3 { background: rgba(184,147,74,0.12); color: var(--gold); }
+  .score-4 { background: rgba(107,124,94,0.12); color: var(--sage); }
+  .score-5 { background: rgba(74,124,89,0.12); color: #3a8050; }
+  .score-none { background: rgba(155,74,46,0.08); color: var(--text-light); }
+
+  .rating-options {
+    display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap;
+  }
+
+  .rating-btn {
+    flex: 1; min-width: 52px; padding: 9px 6px; border: 1.5px solid var(--border);
+    border-radius: 9px; background: transparent; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 12px; color: var(--text-light);
+    transition: all 0.18s; text-align: center; line-height: 1.3;
+  }
+
+  .rating-btn:hover { border-color: var(--terracotta-light); color: var(--brown); }
+
+  .rating-btn.selected-1 { border-color: #c0392b; background: rgba(192,57,43,0.08); color: #c0392b; font-weight: 500; }
+  .rating-btn.selected-2 { border-color: #e67e22; background: rgba(230,126,34,0.08); color: #c87f20; font-weight: 500; }
+  .rating-btn.selected-3 { border-color: var(--gold); background: rgba(184,147,74,0.1); color: var(--gold); font-weight: 500; }
+  .rating-btn.selected-4 { border-color: var(--sage); background: rgba(107,124,94,0.1); color: var(--sage); font-weight: 500; }
+  .rating-btn.selected-5 { border-color: #3a8050; background: rgba(74,124,89,0.1); color: #3a8050; font-weight: 500; }
+
+  /* HISTÓRICO */
+  .history-timeline {
+    margin-top: 12px; border-top: 1px solid var(--border); padding-top: 12px;
+  }
+
+  .history-label {
+    font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--text-light); margin-bottom: 8px; opacity: 0.7;
+  }
+
+  .history-entries { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  .history-chip {
+    font-size: 11px; padding: 4px 10px; border-radius: 99px;
+    background: rgba(155,74,46,0.06); color: var(--text-light);
+    border: 1px solid var(--border);
+  }
+
+  /* LISTA DE MELHORIAS */
+  .improvement-item {
+    background: var(--warm-white); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px 18px; margin-bottom: 10px;
+  }
+
+  .improvement-header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: 8px; gap: 8px;
+  }
+
+  .improvement-text {
+    font-size: 14px; color: var(--brown); font-weight: 400; line-height: 1.5;
+    flex: 1;
+  }
+
+  .improvement-date { font-size: 10px; color: var(--text-light); opacity: 0.6; white-space: nowrap; }
+
+  .improvement-notes { margin-top: 10px; border-top: 1px solid var(--border); padding-top: 10px; }
+
+  .note-item {
+    font-size: 12.5px; color: var(--text-light); line-height: 1.5;
+    padding: 6px 0; border-bottom: 1px solid rgba(155,74,46,0.06);
+    display: flex; gap: 8px; align-items: flex-start;
+  }
+
+  .note-date { font-size: 10px; color: var(--text-light); opacity: 0.5; white-space: nowrap; margin-top: 2px; }
+
+  .add-note-row {
+    display: flex; gap: 8px; margin-top: 8px;
+  }
+
+  .add-note-input {
+    flex: 1; padding: 9px 12px; border: 1.5px solid var(--border);
+    border-radius: 8px; font-family: 'DM Sans', sans-serif;
+    font-size: 13px; background: var(--cream); outline: none;
+    color: var(--text); transition: border-color 0.2s;
+  }
+
+  .add-note-input:focus { border-color: var(--terracotta); }
+
+  /* METAS */
+  .meta-item {
+    background: var(--warm-white); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px 18px; margin-bottom: 10px;
+    display: flex; align-items: flex-start; gap: 14px;
+  }
+
+  .meta-check {
+    width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--border);
+    cursor: pointer; flex-shrink: 0; display: flex; align-items: center;
+    justify-content: center; transition: all 0.18s; margin-top: 1px;
+    background: transparent;
+  }
+
+  .meta-check.done { background: var(--sage); border-color: var(--sage); }
+  .meta-check.done::after { content: '✓'; color: white; font-size: 13px; font-weight: 600; }
+
+  .meta-content { flex: 1; }
+
+  .meta-text {
+    font-size: 14px; color: var(--brown); line-height: 1.5; margin-bottom: 4px;
+  }
+
+  .meta-text.done-text { text-decoration: line-through; color: var(--text-light); opacity: 0.6; }
+
+  .meta-category {
+    font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--terracotta); opacity: 0.7;
+  }
+
+  .meta-actions { display: flex; gap: 6px; align-items: center; }
+
+  /* EMPTY STATE */
+  .empty-state {
+    text-align: center; padding: 36px 20px; color: var(--text-light);
+  }
+
+  .empty-icon { font-size: 36px; margin-bottom: 12px; opacity: 0.4; }
+  .empty-text { font-size: 13.5px; line-height: 1.6; }
+
+  /* SECTION DIVIDER */
+  .section-divider {
+    display: flex; align-items: center; gap: 14px; margin: 28px 0 20px;
+  }
+
+  .section-divider-line {
+    flex: 1; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(155,74,46,0.25), transparent);
+  }
+
+  .section-divider-title {
+    font-family: 'Cormorant Garamond', serif; font-size: 13px;
+    font-style: italic; color: var(--terracotta); letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+
+  /* RADAR VISUAL */
+  .radar-wrap {
+    background: var(--warm-white); border: 1px solid var(--border);
+    border-radius: 14px; padding: 22px; margin-bottom: 16px;
+  }
+
+  .radar-title {
+    font-family: 'Cormorant Garamond', serif; font-size: 17px;
+    color: var(--brown); margin-bottom: 16px; text-align: center;
+  }
+
+  .radar-bars { display: flex; flex-direction: column; gap: 10px; }
+
+  .radar-row { }
+
+  .radar-row-label {
+    display: flex; justify-content: space-between;
+    font-size: 12px; color: var(--text-light); margin-bottom: 4px;
+  }
+
+  .radar-row-label span:first-child { font-weight: 500; color: var(--brown); display: flex; gap: 5px; align-items: center; }
+
+  .radar-bar-bg {
+    height: 7px; background: rgba(155,74,46,0.1);
+    border-radius: 99px; overflow: hidden;
+  }
+
+  .radar-bar-fill {
+    height: 100%; border-radius: 99px; transition: width 0.6s ease;
+  }
+
+  .fill-1 { background: #c0392b; width: 20%; }
+  .fill-2 { background: #e67e22; width: 40%; }
+  .fill-3 { background: var(--gold); width: 60%; }
+  .fill-4 { background: var(--sage); width: 80%; }
+  .fill-5 { background: #3a8050; width: 100%; }
+  .fill-0 { background: rgba(155,74,46,0.2); width: 0%; }
+
+  /* ADD FORM */
+  .add-form {
+    background: var(--warm-white); border: 1px dashed rgba(155,74,46,0.25);
+    border-radius: 14px; padding: 20px 22px; margin-top: 12px;
+    display: none;
+  }
+
+  .add-form.open { display: block; }
+
+  .add-form-title {
+    font-family: 'Cormorant Garamond', serif; font-size: 17px;
+    color: var(--brown); margin-bottom: 14px;
+  }
+
+  .disclaimer-box {
+    margin-top: 32px; padding: 18px 22px;
+    background: rgba(155,74,46,0.04);
+    border-left: 3px solid rgba(155,74,46,0.2);
+    border-radius: 4px; font-size: 11.5px; color: var(--text-light); line-height: 1.6;
+  }
+
+  .footer-credit {
+    text-align: center; padding: 40px 0 0;
+    font-size: 11px; color: var(--brown-light); opacity: 0.6; line-height: 1.8;
+  }
+
+  .footer-credit a { color: var(--terracotta); text-decoration: none; }
+
+  /* SUGESTÕES DE METAS */
+  .sugestoes-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 4px;
+  }
+
+  @media (max-width: 480px) { .sugestoes-grid { grid-template-columns: 1fr; } }
+
+  .sugestao-chip {
+    background: var(--warm-white); border: 1.5px solid var(--border);
+    border-radius: 11px; padding: 12px 14px; cursor: pointer;
+    transition: all 0.18s; display: flex; align-items: flex-start; gap: 10px;
+  }
+
+  .sugestao-chip:hover { border-color: var(--terracotta); background: var(--terracotta-pale); }
+  .sugestao-chip.added { border-color: var(--sage); background: var(--sage-light); opacity: 0.6; pointer-events: none; }
+
+  .sugestao-icon { font-size: 20px; flex-shrink: 0; }
+
+  .sugestao-text { font-size: 12.5px; color: var(--brown); line-height: 1.4; }
+  .sugestao-cat { font-size: 10px; color: var(--text-light); margin-top: 2px; opacity: 0.7; text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* HISTÓRICO */
+  .historico-area-card {
+    background: var(--warm-white); border: 1px solid var(--border);
+    border-radius: 14px; padding: 20px 22px; margin-bottom: 12px;
+  }
+
+  .historico-area-title {
+    font-family: 'Cormorant Garamond', serif; font-size: 18px;
+    color: var(--brown); margin-bottom: 14px; display: flex; gap: 8px; align-items: center;
+  }
+
+  .historico-entries { display: flex; flex-direction: column; gap: 8px; }
+
+  .historico-entry {
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .historico-entry-date {
+    font-size: 11px; color: var(--text-light); width: 60px; flex-shrink: 0; opacity: 0.7;
+  }
+
+  .historico-bar-wrap { flex: 1; }
+
+  .historico-bar-bg {
+    height: 8px; background: rgba(155,74,46,0.1);
+    border-radius: 99px; overflow: hidden;
+  }
+
+  .historico-entry-label {
+    font-size: 11px; color: var(--text-light); width: 120px;
+    flex-shrink: 0; text-align: right;
+  }
+
+  .historico-empty {
+    font-size: 13px; color: var(--text-light); opacity: 0.6;
+    font-style: italic; text-align: center; padding: 16px 0;
+  }
+
+  /* Fim sugestões e histórico */
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: var(--brown); color: white; padding: 12px 24px;
+    border-radius: 99px; font-size: 13px; font-weight: 500;
+    opacity: 0; transition: opacity 0.3s; pointer-events: none; z-index: 100;
+    white-space: nowrap;
+  }
+
+  .toast.show { opacity: 1; }
+
+  /* Couple select list */
+  .couple-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+
+  .couple-list-item {
+    background: var(--cream); border: 1.5px solid var(--border);
+    border-radius: 11px; padding: 14px 16px; cursor: pointer;
+    transition: all 0.18s; display: flex; justify-content: space-between; align-items: center;
+  }
+
+  .couple-list-item:hover { border-color: var(--terracotta); }
+
+  .couple-list-name { font-size: 14px; color: var(--brown); font-weight: 500; }
+  .couple-list-meta { font-size: 11px; color: var(--text-light); margin-top: 2px; }
+
+  .couple-list-arrow { color: var(--terracotta); font-size: 16px; }
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="site-header">
+    <div class="header-ornament">
+      <div class="ornament-line"></div><div class="ornament-dot"></div><div class="ornament-line"></div>
+    </div>
+    <div class="header-tag">Stefane Rodrigues · Psicóloga CRP 05/73756</div>
+    <h1>Diário de Bordo<br><em>da Terapia de Casal</em></h1>
+    <p class="header-sub">Um espaço para mapear, registrar e acompanhar o processo terapêutico de casais.</p>
+  </div>
+
+  <!-- ====== PAGE: SELEÇÃO DE CASAL ====== -->
+  <div class="page active" id="page-select">
+    <div class="card">
+      <div class="card-title">Bem-vindos</div>
+      <div class="card-subtitle">Selecione o perfil do casal ou crie um novo para começar.</div>
+
+      <div class="couple-list" id="couple-list">
+        <!-- preenchido via JS -->
+      </div>
+
+      <button class="btn-primary" onclick="showPage('page-new-couple')">+ Criar novo perfil de casal</button>
+    </div>
+
+    <div class="disclaimer-box">
+      Os dados ficam salvos neste navegador e dispositivo. Não compartilhe o acesso com terceiros. Este diário é um recurso complementar ao processo terapêutico e não substitui as sessões.
+    </div>
+
+    <div class="footer-credit">
+      Desenvolvido por <strong>Stefane Lima Rodrigues</strong> · CRP 05/73756<br>
+      <a href="https://instagram.com/sterodrigues.psi" target="_blank">@sterodrigues.psi</a>
+    </div>
+  </div>
+
+  <!-- ====== PAGE: NOVO CASAL ====== -->
+  <div class="page" id="page-new-couple">
+    <div class="card">
+      <div class="card-title">Criar novo perfil</div>
+      <div class="card-subtitle">Essas informações vão personalizar o diário de vocês.</div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Seu nome</label>
+          <input class="form-input" id="nc-name1" placeholder="Nome 1" type="text">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Nome do(a) parceiro(a)</label>
+          <input class="form-input" id="nc-name2" placeholder="Nome 2" type="text">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Quando começaram a terapia?</label>
+        <input class="form-input" id="nc-date" type="date">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Por que vieram para a terapia? (em suas palavras)</label>
+        <textarea class="form-textarea" id="nc-reason" placeholder="O que nos trouxe até aqui..."></textarea>
+      </div>
+
+      <div style="display:flex;gap:10px;margin-top:4px;">
+        <button class="btn-secondary" onclick="showPage('page-select')">← Voltar</button>
+        <button class="btn-primary" style="flex:1;" onclick="createCouple()">Começar o diário →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== PAGE: DIÁRIO (main) ====== -->
+  <div class="page" id="page-diary">
+
+    <!-- Banner do casal -->
+    <div class="couple-banner" id="couple-banner">
+      <div>
+        <div class="couple-since" id="banner-since">Em terapia desde</div>
+        <div class="couple-names" id="banner-names">Nome 1 <em>&</em> Nome 2</div>
+        <div class="couple-meta" id="banner-meta">Iniciaram o processo terapêutico</div>
+      </div>
+      <button class="btn-change-couple" onclick="showPage('page-select')">Trocar perfil</button>
+    </div>
+
+    <!-- Nav tabs -->
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="switchTab('tab-diagnostico', this)">🗺 Diagnóstico</button>
+      <button class="nav-tab" onclick="switchTab('tab-historico', this)">📈 Histórico</button>
+      <button class="nav-tab" onclick="switchTab('tab-melhorias', this)">📝 Melhorias</button>
+      <button class="nav-tab" onclick="switchTab('tab-metas', this)">🎯 Metas</button>
+      <button class="nav-tab" onclick="switchTab('tab-sobre', this)">💬 Sobre nós</button>
+    </div>
+
+    <!-- TAB: DIAGNÓSTICO -->
+    <div id="tab-diagnostico">
+
+      <div class="radar-wrap" id="radar-summary">
+        <div class="radar-title">Visão geral do relacionamento</div>
+        <div class="radar-bars" id="radar-bars"><!-- JS --></div>
+      </div>
+
+      <div class="section-divider">
+        <div class="section-divider-line"></div>
+        <span class="section-divider-title">Avaliar cada área</span>
+        <div class="section-divider-line"></div>
+      </div>
+
+      <div id="areas-container"><!-- JS --></div>
+
+      <div class="disclaimer-box" style="margin-top:16px;">
+        As avaliações são salvas com data e hora. O histórico fica registrado para vocês acompanharem a evolução ao longo das sessões.
+      </div>
+    </div>
+
+    <!-- TAB: HISTÓRICO -->
+    <div id="tab-historico" style="display:none;">
+      <div class="card">
+        <div class="card-title">Evolução ao longo do tempo</div>
+        <div class="card-subtitle">Veja como cada área foi avaliada ao longo das sessões. Quanto mais avaliações fizerem, mais rico fica esse histórico.</div>
+      </div>
+      <div id="historico-container"></div>
+    </div>
+
+    <!-- TAB: MELHORIAS -->
+    <div id="tab-melhorias" style="display:none;">
+
+      <div class="card">
+        <div class="card-title">O que quero melhorar</div>
+        <div class="card-subtitle">Registrem individualmente ou juntos o que cada um quer trabalhar na relação. Vocês podem adicionar notas de progresso ao longo do tempo.</div>
+      </div>
+
+      <div id="improvements-list"><!-- JS --></div>
+
+      <button class="btn-primary" style="margin-top:4px;" onclick="toggleAddForm('add-improvement-form')">+ Adicionar item</button>
+
+      <div class="add-form" id="add-improvement-form">
+        <div class="add-form-title">Novo item</div>
+        <div class="form-group">
+          <label class="form-label">O que você quer melhorar?</label>
+          <input class="form-input" id="imp-text" placeholder="Ex: Aprender a ouvir sem interromper">
+        </div>
+        <div class="form-group">
+          <label class="form-label">De quem é esse item?</label>
+          <select class="form-select" id="imp-owner">
+            <option value="ambos">Ambos</option>
+            <option id="imp-owner-1" value="p1">Carregando...</option>
+            <option id="imp-owner-2" value="p2">Carregando...</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:4px;">
+          <button class="btn-secondary" onclick="toggleAddForm('add-improvement-form')">Cancelar</button>
+          <button class="btn-primary" style="flex:1;" onclick="addImprovement()">Salvar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: METAS -->
+    <div id="tab-metas" style="display:none;">
+
+      <div class="card">
+        <div class="card-title">Metas do casal</div>
+        <div class="card-subtitle">Pequenos compromissos que vocês querem cumprir juntos. Marquem como feito quando acontecer.</div>
+      </div>
+
+      <div id="metas-list"></div>
+
+      <div class="section-divider">
+        <div class="section-divider-line"></div>
+        <span class="section-divider-title">Sugestões para começar</span>
+        <div class="section-divider-line"></div>
+      </div>
+
+      <div class="sugestoes-grid" id="sugestoes-grid"></div>
+
+      <button class="btn-primary" style="margin-top:16px;" onclick="toggleAddForm('add-meta-form')">+ Criar meta personalizada</button>
+
+      <div class="add-form" id="add-meta-form">
+        <div class="add-form-title">Nova meta</div>
+        <div class="form-group">
+          <label class="form-label">Qual é a meta?</label>
+          <input class="form-input" id="meta-text" placeholder="Ex: Fazer um date sem celular">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Categoria</label>
+          <select class="form-select" id="meta-category">
+            <option value="Conexão">Conexão</option>
+            <option value="Comunicação">Comunicação</option>
+            <option value="Intimidade">Intimidade</option>
+            <option value="Rotina">Rotina</option>
+            <option value="Crescimento">Crescimento</option>
+            <option value="Outro">Outro</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:4px;">
+          <button class="btn-secondary" onclick="toggleAddForm('add-meta-form')">Cancelar</button>
+          <button class="btn-primary" style="flex:1;" onclick="addMeta()">Salvar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: SOBRE -->
+    <div id="tab-sobre" style="display:none;">
+      <div class="card">
+        <div class="card-title">Nossa história aqui</div>
+        <div class="card-subtitle" id="sobre-reason-label">Por que viemos para a terapia</div>
+        <div style="background:var(--cream);border-radius:10px;padding:16px;font-size:14px;color:var(--text-light);line-height:1.7;margin-bottom:20px;" id="sobre-reason-text">—</div>
+
+        <div class="form-group">
+          <label class="form-label">Uma frase que representa esse processo</label>
+          <input class="form-input" id="sobre-frase" placeholder="Ex: Estamos aprendendo a nos ver de novo..." oninput="saveQuote()">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">O que queremos conquistar com a terapia</label>
+          <textarea class="form-textarea" id="sobre-objetivo" placeholder="Nosso maior objetivo é..." oninput="saveObjective()"></textarea>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:0;">
+        <div class="card-title" style="margin-bottom:4px;">Editar informações</div>
+        <div class="card-subtitle">Atualizar nomes ou data de início</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Nome 1</label>
+            <input class="form-input" id="edit-name1" type="text" oninput="updateNames()">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nome 2</label>
+            <input class="form-input" id="edit-name2" type="text" oninput="updateNames()">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Data de início</label>
+          <input class="form-input" id="edit-date" type="date" oninput="updateNames()">
+        </div>
+        <div style="margin-top:8px;">
+          <button class="btn-sm btn-sm-danger" onclick="deleteCouple()">Excluir este perfil</button>
+        </div>
+      </div>
+
+      <div class="footer-credit">
+        Desenvolvido por <strong>Stefane Lima Rodrigues</strong> · CRP 05/73756<br>
+        <a href="https://instagram.com/sterodrigues.psi" target="_blank">@sterodrigues.psi</a>
+      </div>
+    </div>
+
+  </div><!-- /page-diary -->
+
+</div><!-- /container -->
+
+<script>
+// =====================
+// ESTADO
+// =====================
+const AREAS = [
+  { id: 'comunicacao', label: 'Comunicação', icon: '💬' },
+  { id: 'conexao', label: 'Conexão emocional', icon: '🤝' },
+  { id: 'intimidade', label: 'Intimidade & Sexualidade', icon: '🌹' },
+  { id: 'conflitos', label: 'Resolução de conflitos', icon: '⚡' },
+  { id: 'financas', label: 'Finanças', icon: '💰' },
+  { id: 'projeto', label: 'Projeto de vida em comum', icon: '🌱' },
+];
+
+const SCORE_LABELS = ['', 'Precisa de muito cuidado', 'Difícil', 'Médio', 'Bem', 'Muito bem'];
+const SCORE_CLASSES = ['', 'score-1', 'score-2', 'score-3', 'score-4', 'score-5'];
+
+let currentCoupleId = null;
+
+function getData() {
+  return JSON.parse(localStorage.getItem('diario_casais') || '{}');
+}
+
+function saveData(data) {
+  localStorage.setItem('diario_casais', JSON.stringify(data));
+}
+
+function getCouple() {
+  if (!currentCoupleId) return null;
+  return getData()[currentCoupleId] || null;
+}
+
+function saveCouple(couple) {
+  const data = getData();
+  data[currentCoupleId] = couple;
+  saveData(data);
+}
+
+function nowStr() {
+  return new Date().toLocaleDateString('pt-BR', { day:'2-digit', month:'2-digit', year:'2-digit' });
+}
+
+function uid() {
+  return Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+}
+
+// =====================
+// PÁGINAS
+// =====================
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (id === 'page-select') renderCoupleList();
+  if (id === 'page-diary') renderDiary();
+}
+
+function switchTab(tabId, btn) {
+  ['tab-diagnostico','tab-historico','tab-melhorias','tab-metas','tab-sobre'].forEach(t => {
+    document.getElementById(t).style.display = 'none';
+  });
+  document.getElementById(tabId).style.display = 'block';
+  document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  const c = getCouple();
+  if (tabId === 'tab-historico') renderHistorico(c);
+  if (tabId === 'tab-metas') renderSugestoes();
+}
+
+// =====================
+// LISTA DE CASAIS
+// =====================
+function renderCoupleList() {
+  const data = getData();
+  const list = document.getElementById('couple-list');
+  const keys = Object.keys(data);
+
+  if (keys.length === 0) {
+    list.innerHTML = `<div class="empty-state"><div class="empty-icon">💑</div><div class="empty-text">Nenhum perfil criado ainda.<br>Clique abaixo para começar.</div></div>`;
+    return;
+  }
+
+  list.innerHTML = keys.map(k => {
+    const c = data[k];
+    const since = c.startDate ? new Date(c.startDate).toLocaleDateString('pt-BR', {month:'long', year:'numeric'}) : 'Data não informada';
+    return `
+      <div class="couple-list-item" onclick="selectCouple('${k}')">
+        <div>
+          <div class="couple-list-name">${c.name1} & ${c.name2}</div>
+          <div class="couple-list-meta">Desde ${since}</div>
+        </div>
+        <div class="couple-list-arrow">→</div>
+      </div>`;
+  }).join('');
+}
+
+function selectCouple(id) {
+  currentCoupleId = id;
+  showPage('page-diary');
+}
+
+// =====================
+// CRIAR CASAL
+// =====================
+function createCouple() {
+  const name1 = document.getElementById('nc-name1').value.trim();
+  const name2 = document.getElementById('nc-name2').value.trim();
+  const date = document.getElementById('nc-date').value;
+  const reason = document.getElementById('nc-reason').value.trim();
+
+  if (!name1 || !name2) { showToast('Preencha os dois nomes ✦'); return; }
+
+  const id = uid();
+  const couple = {
+    name1, name2,
+    startDate: date || new Date().toISOString().split('T')[0],
+    reason,
+    areas: {},
+    improvements: [],
+    metas: [],
+    quote: '',
+    objective: ''
+  };
+
+  const data = getData();
+  data[id] = couple;
+  saveData(data);
+
+  currentCoupleId = id;
+
+  // Limpar form
+  ['nc-name1','nc-name2','nc-date','nc-reason'].forEach(id => document.getElementById(id).value = '');
+
+  showPage('page-diary');
+}
+
+// =====================
+// RENDERIZAR DIÁRIO
+// =====================
+function renderDiary() {
+  const c = getCouple();
+  if (!c) return;
+
+  // Banner
+  const since = c.startDate ? new Date(c.startDate + 'T12:00:00').toLocaleDateString('pt-BR', {day:'2-digit', month:'long', year:'numeric'}) : '';
+  document.getElementById('banner-since').textContent = since ? `Em terapia desde ${since}` : 'Terapia de casal';
+  document.getElementById('banner-names').innerHTML = `${c.name1} <em>&</em> ${c.name2}`;
+  document.getElementById('banner-meta').textContent = c.reason ? `"${c.reason.substring(0,80)}${c.reason.length > 80 ? '...' : ''}"` : 'Iniciaram o processo terapêutico';
+
+  renderDiagnostico(c);
+  renderImprovements(c);
+  renderMetas(c);
+  renderSobre(c);
+}
+
+// =====================
+// DIAGNÓSTICO
+// =====================
+function renderDiagnostico(c) {
+  // Radar summary
+  const bars = document.getElementById('radar-bars');
+  bars.innerHTML = AREAS.map(area => {
+    const history = c.areas[area.id] || [];
+    const last = history.length > 0 ? history[history.length - 1].score : 0;
+    const fillClass = last > 0 ? `fill-${last}` : 'fill-0';
+    const label = last > 0 ? SCORE_LABELS[last] : 'Não avaliado';
+    return `
+      <div class="radar-row">
+        <div class="radar-row-label">
+          <span>${area.icon} ${area.label}</span>
+          <span>${label}</span>
+        </div>
+        <div class="radar-bar-bg">
+          <div class="radar-bar-fill ${fillClass}"></div>
+        </div>
+      </div>`;
+  }).join('');
+
+  // Cards de área
+  const container = document.getElementById('areas-container');
+  container.innerHTML = AREAS.map(area => {
+    const history = c.areas[area.id] || [];
+    const last = history.length > 0 ? history[history.length - 1].score : 0;
+    const scoreClass = last > 0 ? SCORE_CLASSES[last] : 'score-none';
+    const scoreTxt = last > 0 ? SCORE_LABELS[last] : 'Não avaliado';
+
+    const ratingBtns = [1,2,3,4,5].map(n => {
+      const labels = ['','Precisa de muito cuidado','Difícil','Médio','Bem','Muito bem'];
+      const sel = last === n ? `selected-${n}` : '';
+      return `<button class="rating-btn ${sel}" onclick="rateArea('${area.id}', ${n})">${n}<br><span style="font-size:10px;opacity:0.8;">${labels[n]}</span></button>`;
+    }).join('');
+
+    const historyHtml = history.length > 1 ? `
+      <div class="history-timeline">
+        <div class="history-label">Histórico de avaliações</div>
+        <div class="history-entries">
+          ${history.slice(0,-1).reverse().slice(0,6).map(h => `
+            <div class="history-chip">${h.date} · ${SCORE_LABELS[h.score]}</div>
+          `).join('')}
+        </div>
+      </div>` : '';
+
+    return `
+      <div class="area-card">
+        <div class="area-header">
+          <div class="area-title"><span class="area-icon">${area.icon}</span>${area.label}</div>
+          <div class="area-score-badge ${scoreClass}">${scoreTxt}</div>
+        </div>
+        <div class="rating-options">${ratingBtns}</div>
+        ${historyHtml}
+      </div>`;
+  }).join('');
+}
+
+function rateArea(areaId, score) {
+  const c = getCouple();
+  if (!c.areas[areaId]) c.areas[areaId] = [];
+  c.areas[areaId].push({ score, date: nowStr() });
+  saveCouple(c);
+  renderDiagnostico(c);
+  showToast('Avaliação salva ✦');
+}
+
+// =====================
+// MELHORIAS
+// =====================
+function renderImprovements(c) {
+  const list = document.getElementById('improvements-list');
+  const imp = c.improvements || [];
+
+  // Atualizar select de dono
+  const c2 = getCouple();
+  document.getElementById('imp-owner-1').textContent = c2.name1;
+  document.getElementById('imp-owner-1').value = 'p1';
+  document.getElementById('imp-owner-2').textContent = c2.name2;
+  document.getElementById('imp-owner-2').value = 'p2';
+
+  if (imp.length === 0) {
+    list.innerHTML = `<div class="empty-state"><div class="empty-icon">📝</div><div class="empty-text">Ainda não há itens aqui.<br>Adicionem o que cada um quer trabalhar.</div></div>`;
+    return;
+  }
+
+  list.innerHTML = imp.map((item, i) => {
+    const ownerLabel = item.owner === 'ambos' ? 'Ambos' : (item.owner === 'p1' ? c.name1 : c.name2);
+    const notes = item.notes || [];
+    const notesHtml = notes.length > 0 ? `
+      <div class="improvement-notes">
+        <div style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-light);margin-bottom:6px;opacity:0.6;">Notas de progresso</div>
+        ${notes.map(n => `<div class="note-item"><div class="note-date">${n.date}</div><div>${n.text}</div></div>`).join('')}
+      </div>` : '';
+
+    return `
+      <div class="improvement-item">
+        <div class="improvement-header">
+          <div>
+            <div class="improvement-text">${item.text}</div>
+            <div style="font-size:10px;color:var(--terracotta);margin-top:3px;opacity:0.7;text-transform:uppercase;letter-spacing:0.08em;">${ownerLabel} · ${item.date}</div>
+          </div>
+          <button class="btn-sm btn-sm-danger" onclick="deleteImprovement(${i})">✕</button>
+        </div>
+        ${notesHtml}
+        <div class="add-note-row">
+          <input class="add-note-input" id="note-input-${i}" placeholder="Adicionar nota de progresso...">
+          <button class="btn-sm btn-sm-primary" onclick="addNote(${i})">+</button>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function addImprovement() {
+  const text = document.getElementById('imp-text').value.trim();
+  if (!text) { showToast('Escreva o que quer melhorar ✦'); return; }
+
+  const c = getCouple();
+  const owner = document.getElementById('imp-owner').value;
+  if (!c.improvements) c.improvements = [];
+  c.improvements.push({ id: uid(), text, owner, date: nowStr(), notes: [] });
+  saveCouple(c);
+
+  document.getElementById('imp-text').value = '';
+  toggleAddForm('add-improvement-form');
+  renderImprovements(c);
+  showToast('Item adicionado ✦');
+}
+
+function addNote(index) {
+  const input = document.getElementById(`note-input-${index}`);
+  const text = input.value.trim();
+  if (!text) return;
+
+  const c = getCouple();
+  if (!c.improvements[index].notes) c.improvements[index].notes = [];
+  c.improvements[index].notes.push({ text, date: nowStr() });
+  saveCouple(c);
+  renderImprovements(c);
+  showToast('Nota salva ✦');
+}
+
+function deleteImprovement(index) {
+  if (!confirm('Remover este item?')) return;
+  const c = getCouple();
+  c.improvements.splice(index, 1);
+  saveCouple(c);
+  renderImprovements(c);
+}
+
+// =====================
+// METAS
+// =====================
+function renderMetas(c) {
+  const list = document.getElementById('metas-list');
+  const metas = c.metas || [];
+
+  if (metas.length === 0) {
+    list.innerHTML = `<div class="empty-state"><div class="empty-icon">🎯</div><div class="empty-text">Nenhuma meta ainda.<br>Adicionem pequenos compromissos juntos.</div></div>`;
+    return;
+  }
+
+  const pending = metas.filter(m => !m.done);
+  const done = metas.filter(m => m.done);
+
+  const renderItem = (item, i) => `
+    <div class="meta-item">
+      <div class="meta-check ${item.done ? 'done' : ''}" onclick="toggleMeta(${i})"></div>
+      <div class="meta-content">
+        <div class="meta-text ${item.done ? 'done-text' : ''}">${item.text}</div>
+        <div class="meta-category">${item.category} · ${item.date}${item.doneDate ? ' · Concluído ' + item.doneDate : ''}</div>
+      </div>
+      <button class="btn-sm btn-sm-danger" onclick="deleteMeta(${i})">✕</button>
+    </div>`;
+
+  let html = pending.map((item) => renderItem(item, metas.indexOf(item))).join('');
+  if (done.length > 0) {
+    html += `
+      <div class="section-divider" style="margin-top:16px;">
+        <div class="section-divider-line"></div>
+        <span class="section-divider-title">Conquistadas ✓</span>
+        <div class="section-divider-line"></div>
+      </div>
+      ${done.map((item) => renderItem(item, metas.indexOf(item))).join('')}`;
+  }
+
+  list.innerHTML = html;
+}
+
+function addMeta() {
+  const text = document.getElementById('meta-text').value.trim();
+  if (!text) { showToast('Escreva a meta ✦'); return; }
+
+  const c = getCouple();
+  const category = document.getElementById('meta-category').value;
+  if (!c.metas) c.metas = [];
+  c.metas.push({ id: uid(), text, category, date: nowStr(), done: false, doneDate: null });
+  saveCouple(c);
+
+  document.getElementById('meta-text').value = '';
+  toggleAddForm('add-meta-form');
+  renderMetas(c);
+  showToast('Meta adicionada ✦');
+}
+
+function toggleMeta(index) {
+  const c = getCouple();
+  c.metas[index].done = !c.metas[index].done;
+  c.metas[index].doneDate = c.metas[index].done ? nowStr() : null;
+  saveCouple(c);
+  renderMetas(c);
+  if (c.metas[index].done) showToast('Meta conquistada! 🎉');
+}
+
+function deleteMeta(index) {
+  if (!confirm('Remover esta meta?')) return;
+  const c = getCouple();
+  c.metas.splice(index, 1);
+  saveCouple(c);
+  renderMetas(c);
+}
+
+// =====================
+// SOBRE
+// =====================
+function renderSobre(c) {
+  document.getElementById('sobre-reason-text').textContent = c.reason || '—';
+  document.getElementById('sobre-frase').value = c.quote || '';
+  document.getElementById('sobre-objetivo').value = c.objective || '';
+  document.getElementById('edit-name1').value = c.name1 || '';
+  document.getElementById('edit-name2').value = c.name2 || '';
+  document.getElementById('edit-date').value = c.startDate || '';
+}
+
+function saveQuote() {
+  const c = getCouple();
+  c.quote = document.getElementById('sobre-frase').value;
+  saveCouple(c);
+}
+
+function saveObjective() {
+  const c = getCouple();
+  c.objective = document.getElementById('sobre-objetivo').value;
+  saveCouple(c);
+}
+
+function updateNames() {
+  const c = getCouple();
+  c.name1 = document.getElementById('edit-name1').value;
+  c.name2 = document.getElementById('edit-name2').value;
+  c.startDate = document.getElementById('edit-date').value;
+  saveCouple(c);
+  renderDiary();
+  showToast('Informações atualizadas ✦');
+}
+
+function deleteCouple() {
+  if (!confirm('Tem certeza? Todos os dados deste casal serão apagados.')) return;
+  const data = getData();
+  delete data[currentCoupleId];
+  saveData(data);
+  currentCoupleId = null;
+  showPage('page-select');
+}
+
+// =====================
+// UI HELPERS
+// =====================
+function toggleAddForm(id) {
+  const form = document.getElementById(id);
+  form.classList.toggle('open');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+const SUGESTOES = [
+  { icon: '🍷', text: 'Um date sem filhos e sem celular', category: 'Conexão' },
+  { icon: '🎬', text: 'Noite de cinema em casa com pipoca', category: 'Conexão' },
+  { icon: '✈️', text: 'Planejar uma viagem curta a dois', category: 'Conexão' },
+  { icon: '🍳', text: 'Cozinhar juntos uma receita nova', category: 'Rotina' },
+  { icon: '🌅', text: 'Acordar cedo e tomar café com calma', category: 'Rotina' },
+  { icon: '💌', text: 'Escrever uma carta um para o outro', category: 'Intimidade' },
+  { icon: '📵', text: 'Um final de semana sem redes sociais', category: 'Comunicação' },
+  { icon: '🎁', text: 'Surpreender o parceiro com algo pequeno', category: 'Conexão' },
+  { icon: '🚶', text: 'Uma caminhada juntos sem destino', category: 'Conexão' },
+  { icon: '💬', text: 'Ter uma conversa difícil que está adiando', category: 'Comunicação' },
+  { icon: '🌙', text: 'Dormir sem celular por uma semana', category: 'Rotina' },
+  { icon: '📅', text: 'Marcar uma data especial no calendário', category: 'Crescimento' },
+];
+
+function renderSugestoes() {
+  const c = getCouple();
+  const metasTextos = (c.metas || []).map(m => m.text);
+  const grid = document.getElementById('sugestoes-grid');
+  grid.innerHTML = SUGESTOES.map((s, i) => {
+    const added = metasTextos.includes(s.text);
+    return `
+      <div class="sugestao-chip ${added ? 'added' : ''}" onclick="addSugestao(${i})">
+        <div class="sugestao-icon">${s.icon}</div>
+        <div>
+          <div class="sugestao-text">${s.text}</div>
+          <div class="sugestao-cat">${s.category}${added ? ' · adicionada' : ' · toque para adicionar'}</div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function addSugestao(index) {
+  const s = SUGESTOES[index];
+  const c = getCouple();
+  if (!c.metas) c.metas = [];
+  if (c.metas.find(m => m.text === s.text)) return;
+  c.metas.push({ id: uid(), text: s.text, category: s.category, date: nowStr(), done: false, doneDate: null });
+  saveCouple(c);
+  renderMetas(c);
+  renderSugestoes();
+  showToast('Meta adicionada ✦');
+}
+
+function renderHistorico(c) {
+  const container = document.getElementById('historico-container');
+  const fillColors = ['','#c0392b','#e67e22','#b8934a','#6b7c5e','#3a8050'];
+  container.innerHTML = AREAS.map(area => {
+    const history = c.areas[area.id] || [];
+    if (history.length === 0) {
+      return `
+        <div class="historico-area-card">
+          <div class="historico-area-title">${area.icon} ${area.label}</div>
+          <div class="historico-empty">Ainda sem avaliações nessa área.</div>
+        </div>`;
+    }
+    const entries = history.slice().reverse().slice(0,10).reverse();
+    return `
+      <div class="historico-area-card">
+        <div class="historico-area-title">${area.icon} ${area.label}</div>
+        <div class="historico-entries">
+          ${entries.map(h => `
+            <div class="historico-entry">
+              <div class="historico-entry-date">${h.date}</div>
+              <div class="historico-bar-wrap">
+                <div class="historico-bar-bg">
+                  <div style="width:${h.score*20}%;background:${fillColors[h.score]};height:100%;border-radius:99px;transition:width 0.6s;"></div>
+                </div>
+              </div>
+              <div class="historico-entry-label">${SCORE_LABELS[h.score]}</div>
+            </div>`).join('')}
+        </div>
+      </div>`;
+  }).join('');
+}
+
+// =====================
+// INIT
+// =====================
+renderCoupleList();
+</script>
+</body>
+</html>
